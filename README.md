@@ -46,9 +46,21 @@ No cable, no computer and no file to download. You need the Wi-Fi of your phone 
 
 The private signing key is **never** kept in this repository.
 
+### Custom build for one client (maker)
+
+A unit can have its own firmware, for a feature made for one client:
+
+1. In `fw_version.h` set `FW_VER_PATCH` to 1 (or higher) and `FW_VERSION` to e.g. `"V1.1.1"`, add the feature, build and export.
+2. Run `release.bat` and enter the client's serial number (the 12 characters on page 6 of their gauge).
+3. This writes `devices/<serial>.json` and `firmware/MD4_V1.1.1_<serial>.bin`. `version.json` is not touched.
+
+The gauge looks for `devices/<its serial>.json` first, and only uses `version.json` when that file does not exist. A unit with its own file therefore does **not** see public releases: after every public release, build the custom version again on top of it and publish it for that serial. To send the unit back to the public releases, delete its file from `devices/` and push.
+Everything in this repository is public, including the serial numbers that have a custom file.
+
 ## Files
 
 - `version.json` – what the gauge checks: latest version, file, size, SHA-256, signature, one-line notes.
-- `firmware/` – one `.bin` per release.
+- `firmware/` – one `.bin` per release (custom builds carry the serial number in the name).
+- `devices/` – optional `<serial>.json` for units that get their own firmware.
 - `images/` – screen mockups used in this page.
 - `tools/publish_release.py` – release helper.
