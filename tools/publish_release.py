@@ -43,6 +43,9 @@ def main():
     data = open(a.bin, "rb").read()
     if len(data) < 100000 or data[0] != 0xE9:
         sys.exit("this does not look like an ESP32 app image (use HBM_4in_TCU.ino.bin, not the merged / bootloader file)")
+    if (b"MD4 V" + a.version.encode()) not in data:
+        sys.exit(f"this .bin does not say 'MD4 V{a.version}': it is an old build. Set FW_VER_MINOR / FW_VERSION in fw_version.h to {a.version}, "
+                 "then Sketch > Export Compiled Binary again, and use the new file.")
     name = f"MD4_V{a.version}.bin"
     shutil.copyfile(a.bin, os.path.join(repo, "firmware", name))
 
