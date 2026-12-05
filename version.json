@@ -1,9 +1,9 @@
 {
   "product": "MD4",
-  "version": "1.1",
-  "file": "firmware/MD4_V1.1.bin",
+  "version": "1.2.1",
+  "file": "firmware/MD4_V1.2.1.bin",
   "size": 1892752,
   "sha256": "d1fe4e98a316207455a1602a6d3047c438d4426bc2cb117afec495285556dd28",
-  "sig": "MEQCIG5pI+XZ92dGqUo55xERW6fToVhDCC85IZbM2ed3LPr+AiAJ7iNMkCCdsE4d5ea2+vyphJ5R87QHulVcI1YnwlJsZg==",
-  "notes": "Release V1.1"
+  "sig": "MEUCIFBCUvegEKjw5AZZsL/L76N82z8e4k8VJ59Ch+UIzFczAiEA4Ff5q2chJbGZjtr9RY5YNYKGWDhfecaKJTqU5SxM66A=",
+  "notes": "Test release (same firmware as V1.1)"
 }
