@@ -1,4 +1,4 @@
-"""Prepare a firmware release for the MD4 gauge.
+r"""Prepare a firmware release for the MD4 gauge.
 
 Usage (from the repo folder):
     python tools/publish_release.py PATH\TO\HBM_4in_TCU.ino.bin 1.1 "New gear page, faster boost number"
@@ -20,7 +20,7 @@ import shutil
 import sys
 
 from cryptography.hazmat.primitives import hashes, serialization
-from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives.asymmetric import ec, utils
 
 DEFAULT_KEY = r"C:\Users\User\Documents\Arduino\MD4-keys\md4_ota_private.pem"
 
@@ -48,7 +48,7 @@ def main():
 
     digest = hashlib.sha256(data).digest()
     key = serialization.load_pem_private_key(open(a.key, "rb").read(), password=None)
-    sig = key.sign(digest, ec.ECDSA(hashes.Prehashed(hashes.SHA256())))
+    sig = key.sign(digest, ec.ECDSA(utils.Prehashed(hashes.SHA256())))
 
     info = {
         "product": "MD4",
