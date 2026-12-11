@@ -1,9 +1,9 @@
 {
   "product": "MD4",
-  "version": "1.2",
-  "file": "firmware/MD4_V1.2.bin",
-  "size": 1893360,
-  "sha256": "0ab6f959e56c1fb3db63d6f2c5e84ed65ff4d15b811242ec6d0508f5a4a35fb1",
-  "sig": "MEQCIAcu+9diXBul+hgsvWqk4/c6MezGcC2ss/uJhN5W/SNDAiAH8TMpCK+Irw5yY7HtF1n/5G8f8TGVjgsDtYIhvypQDA==",
-  "notes": "Release V1.2"
+  "version": "1.3",
+  "file": "firmware/MD4_V1.3.bin",
+  "size": 2057936,
+  "sha256": "13b81fd8c9d613d98185713155171ac5afad9e459a9702b114e556b044731830",
+  "sig": "MEUCIQD/gMAGX02oAb5J3Emr/qqDuzZqTuQyyF6kfnrTuidCcgIgdHfp6E2mXfzyQwtt0bqYbQBxFWHljdPdwXhJjg+wj9M=",
+  "notes": "LVGL 9, Wi-Fi setup over Bluetooth (QR), CHANGE WI-FI"
 }
